@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  body{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+  }
+  input{
+    width:350px;
+    height: 30px;
+  }
+  button{
+    width: 100px;
+    height: 35px;
+  }
+  .top{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+<body>
+  <div class="top">
+    <input type="text" class="search">
+    <button>Search</button>
+  </div>
+  <div class="box">
+
+  </div>
+    
+</body>
+<script>
+  const btn = document.querySelector("button");
+  const search = document.querySelector(".search");
+  const box = document.querySelector(".box");
+
+  btn.addEventListener("click", async function(){
+    const URL = "https://calendarific.com/api/v2/holidays?&api_key=KRaabcG3NxAFh8gh4guCkyVGVttX5wIZ&country=US&year=2019";
+    const promise = await fetch(URL);
+    const data = await promise.json();
+    console.log(data);
+
+    for(let i = 0; i < data.response.holidays.length; i++){
+      const izdeu = search.value.trim();
+      const searching = data.response.holidays[i].name.toLowerCase();
+      
+      if(searching.includes(izdeu.toLowerCase())){
+        box.innerHTML =
+        `<h4 style=" background-color: aliceblue; display: flex; align-items: center; width: 500px;height: 50px; justify-content: center; margin-left: 470px;">${data.response.holidays[i].description}</h4>`;
+      };
+    };
+  })
+</script>
+</html>
